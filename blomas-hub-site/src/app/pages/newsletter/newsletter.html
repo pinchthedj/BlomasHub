@@ -1,56 +1,28 @@
-<div class="newsletter">
+<section class="newsletter">
+  <header class="newsletter__header">
+    <h1>Event Horizon</h1>
+    <p>Your Event Newsletter</p>
+  </header>
 
-    <div class="newsletter_header">
-        <h1>Event Horizon</h1>
-        <p>Your Event Newsletter</p>
-    </div>
+  <ul class="events">
+    @for (event of events; track event.title) {
+      <li class="event">
+        <article class="event-card">
+          <img
+            [src]="event.image.src"
+            [alt]="event.image.alt"
+            [attr.loading]="$first ? 'eager' : 'lazy'"
+          />
 
-    <div class="newsletter_content">
-
-        <div class="event_card">
-            <img src="/photos/Kitchen_party.png"
-                 alt="Kitchen Party">
-
-            <div class="event_details">
-                <span class="event_tag">Featured Event</span>
-
-                <h2>Kitchen Party</h2>
-
-                <p class="event_date">
-                    Saturday, July 19 • 6:00 PM - Midnight
-                </p>
-
-                <p>
-                    We chilled vibes, good food, and great music. Join us for an unforgettable night of culinary delights and live entertainment.   
-                </p>
-
-                <a href="https://www.quicket.co.za/organisers/83793-blomas-hub" class="btn">Get Tickets</a>
-            </div>
-        </div>
-
-        <div class="event_card">
-            <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=800"
-                 alt="Summer Fiesta">
-
-            <div class="event_details">
-                <span class="event_tag">Coming Soon</span>
-
-                <h2>Summer Time Fiesta</h2>
-
-                <p class="event_date">
-                    Saturday, August 9 • 12:00 PM - 10:00 PM
-                </p>
-
-                <p>
-                    Celebrate summer with tropical cocktails, live DJs,
-                    dancing, food stalls, beach-themed activities, and
-                    spectacular sunset entertainment.
-                </p>
-
-                <a href="https://www.quicket.co.za/organisers/83793-blomas-hub" class="btn">Get Tickets</a>
-            </div>
-        </div>
-
-    </div>
-
-</div>
+          <div class="event-card__details">
+            <span class="tag">{{ event.tag }}</span>
+            <h2>{{ event.title }}</h2>
+            <p class="event-card__date">{{ event.date }}</p>
+            <p>{{ event.description }}</p>
+            <a class="btn" [href]="event.ticketUrl">Get Tickets</a>
+          </div>
+        </article>
+      </li>
+    }
+  </ul>
+</section>

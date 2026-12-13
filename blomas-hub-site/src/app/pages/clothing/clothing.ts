@@ -1,76 +1,47 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { CarouselImage, ProductCarousel } from './product-carousel/product-carousel';
+
+interface Product {
+  name: string;
+  description: string;
+  images: CarouselImage[];
+}
 
 @Component({
   selector: 'app-clothing',
-  imports: [],
+  imports: [ProductCarousel],
   templateUrl: './clothing.html',
   styleUrl: './clothing.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Clothing {
+  protected readonly shopUrl = 'https://www.quicket.co.za/organisers/83793-blomas-hub';
 
-  hoodies = [
-    'clothes/hoody.png',
-    'clothes/hoody1.png',
+  protected readonly products: Product[] = [
+    {
+      name: 'The BH Hoodie',
+      description: 'Comfortable and stylish hoodie for all seasons.',
+      images: [
+        { src: '/clothes/hoody.png', alt: 'Classic hoodie with the Blomas Hub logo in black.' },
+        { src: '/clothes/hoody1.png', alt: 'Classic hoodie with the Blomas Hub logo in red.' },
+      ],
+    },
+    {
+      name: 'Blomas Hub T-Shirt',
+      description: 'Classic t-shirt with the Blomas Hub logo.',
+      images: [1, 2, 3, 4, 6, 5, 7, 8].map((n, i) => ({
+        src: `/clothes/shirt${n}.png`,
+        alt: `Blomas Hub T-shirt, design ${i + 1}`,
+      })),
+    },
+    {
+      name: 'Blomas Hub Head Wear',
+      description: 'Stylish cap to complete your look.',
+      images: [
+        { src: '/clothes/bennie.png', alt: 'Blomas Hub bennie' },
+        { src: '/clothes/shiny_bennie.png', alt: 'Blomas Hub shiny bennie' },
+        { src: '/clothes/skully.png', alt: 'Blomas Hub skully' },
+      ],
+    },
   ];
-
-  hoodieDescriptions = [
-    'Classic hoodie with the Blomas Hub logo in black.',
-    'Classic hoodie with the Blomas Hub logo in red.',
-  ];
-
-  currentHoodieIndex = 0;
-
-  nextHoodie() {
-    this.currentHoodieIndex = (this.currentHoodieIndex + 1) % this.hoodies.length;
-  }
-
-  prevHoodie() {
-    this.currentHoodieIndex =
-      (this.currentHoodieIndex - 1 + this.hoodies.length) % this.hoodies.length;
-  }
-
-  currentShirtIndex = 0;
-
-  nextShirt() {
-    this.currentShirtIndex = (this.currentShirtIndex + 1) % this.shirts.length;
-  }
-
-  prevShirt() {
-    this.currentShirtIndex =
-      (this.currentShirtIndex - 1 + this.shirts.length) % this.shirts.length;
-  }
-
-  shirts = [
-    'clothes/shirt1.png',
-    'clothes/shirt2.png',
-    'clothes/shirt3.png',
-    'clothes/shirt4.png',
-    'clothes/shirt6.png',
-    'clothes/shirt5.png',
-    'clothes/shirt7.png',
-    'clothes/shirt8.png',
-  ]
-
-  headWear = [
-    'clothes/bennie.png',
-    'clothes/shiny_bennie.png',
-    'clothes/skully.png',
-  ]
-
-  headWearDescriptions = [
-    'Blomas Hub bennie',
-    'Blomas Hub shiny bennie',
-    'Blomas Hub skully',
-  ]
-  currentHeadIndex = 0;
-
-  nextHeadWear() {
-    this.currentHeadIndex = (this.currentHeadIndex + 1) % this.headWear.length;
-  }
-
-  prevHeadWear() {
-    this.currentHeadIndex = (this.currentHeadIndex - 1 + this.headWear.length) % this.headWear.length;
-  }
-
-
 }
