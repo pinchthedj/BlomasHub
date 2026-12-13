@@ -1,3 +1,47 @@
-<div class="content">
+<header class="cover">
+    <h1>Matchday</h1>
+    <p>Top scorer: {{ topScorer.name }}, {{ topScorer.goals }} goals</p>
+</header>
 
-</div>
+<section>
+    <h2>League table</h2>
+    <table>
+        <tr>
+            <th>#</th>
+            <th>Team</th>
+            <th>P</th>
+            <th>W</th>
+            <th>D</th>
+            <th>L</th>
+            <th>GD</th>
+            <th>Pts</th>
+        </tr>
+        @for (t of table; track t.name) {
+        <tr>
+            <td>{{ $index + 1 }}</td>
+            <td>{{ t.name }}</td>
+            <td>{{ t.played }}</td>
+            <td>{{ t.won }}</td>
+            <td>{{ t.drawn }}</td>
+            <td>{{ t.lost }}</td>
+            <td>{{ t.goalDifference }}</td>
+            <td>{{ points(t) }}</td>
+        </tr>
+        }
+    </table>
+</section>
+
+<section>
+    <h2>The squad</h2>
+    <div class="squad">
+        @for (p of players; track p.number) {
+        <figure>
+            <img [src]="p.image" [alt]="p.name">
+            <figcaption>
+                <strong>{{ p.number }}. {{ p.name }}</strong><br>
+                {{ p.position }}, {{ p.goals }} goals, {{ p.assists }} assists
+            </figcaption>
+        </figure>
+        }
+    </div>
+</section>

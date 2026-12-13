@@ -33,16 +33,15 @@ body {
 .header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  justify-content: flex-start; // was space-between: keeps logo and title together
+  gap: clamp(0.75rem, 2vw, 1.5rem); // space between logo and title
   margin: clamp(1rem, 3vw, 2rem) 0;
   padding-inline: clamp(0.75rem, 3vw, 2rem);
 
   h1 {
-    flex: 1; // takes the space between the logo and the edge, instead of a fixed 30rem margin
     margin: 0;
     color: #000;
-    text-align: center;
+    text-align: left; // was center
     font-size: clamp(1.5rem, 4vw, 2.5rem);
   }
 }

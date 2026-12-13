@@ -1,0 +1,47 @@
+:host {
+    display: block;
+    max-width: 1000px;
+    margin: auto;
+    padding: 1rem;
+}
+
+.cover {
+    background: var(--brand-red);
+    color: white;
+    padding: 3rem 1.5rem;
+    border-radius: 12px;
+}
+
+.cover h1 {
+    font-size: clamp(3rem, 8vw, 8rem);
+    margin: 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: .5rem;
+    border-bottom: 1px solid #ccc;
+    text-align: left;
+}
+
+.squad {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+}
+
+figure {
+    margin: 0;
+}
+
+img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    margin: 0 0 1rem 0;
+}
