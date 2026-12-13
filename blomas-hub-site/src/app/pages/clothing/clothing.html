@@ -1,0 +1,23 @@
+<section class="clothing">
+  <h1>
+    Blomas Hub
+    <br />
+    Apparel Drop 2 !!!
+  </h1>
+
+  <div class="clothing__grid">
+    @for (product of products; track product.name) {
+      <article class="product">
+        <h2>{{ product.name }}</h2>
+
+        <app-product-carousel [images]="product.images" [label]="product.name + ' images'" />
+
+        <div class="product__info">
+          <span class="tag">OUT NOW !!!</span>
+          <p>{{ product.description }}</p>
+          <a class="btn" [href]="shopUrl">Get Yours</a>
+        </div>
+      </article>
+    }
+  </div>
+</section>

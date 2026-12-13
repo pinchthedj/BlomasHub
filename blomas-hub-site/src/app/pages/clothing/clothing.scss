@@ -1,0 +1,58 @@
+:host {
+  display: block;
+  padding: clamp(0.5rem, 2vw, 1.5rem);
+}
+
+.clothing {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  overflow: hidden; // lets the card's rounded corners clip the gradient heading
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+  margin: 0;
+  padding: 0.75rem;
+  background: linear-gradient(135deg, var(--brand-red), #ffa0a0);
+  color: #fff;
+  text-align: center;
+  font-size: clamp(1.5rem, 4vw + 0.5rem, 3rem);
+}
+
+// As many columns as fit (min ~20rem each): 1 on phones, 2 on tablets, 3 on desktop
+.clothing__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: clamp(1rem, 3vw, 2rem);
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.product {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  h2 {
+    margin: 0;
+    font-size: clamp(1.15rem, 1vw + 1rem, 1.5rem);
+  }
+}
+
+.product__info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+
+  p {
+    margin: 0;
+  }
+
+  .btn {
+    margin-top: auto; // keeps the buttons lined up across cards
+  }
+}

@@ -1,0 +1,24 @@
+:host {
+  --hero-radius: 10px;
+  --hero-focal-point: center;
+
+  display: block;
+}
+
+.hero {
+  width: 100%;
+  // 100vh first as a fallback for older browsers, 100dvh fixes the
+  // mobile address-bar jump on iOS/Android
+  height: calc(100vh - var(--header-height));
+  height: calc(100dvh - var(--header-height));
+  overflow: hidden;
+  border-radius: var(--hero-radius);
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; // fills the area and crops instead of stretching
+    object-position: var(--hero-focal-point);
+  }
+}

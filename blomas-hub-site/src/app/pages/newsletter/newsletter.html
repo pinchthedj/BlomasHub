@@ -1,0 +1,28 @@
+<section class="newsletter">
+  <header class="newsletter__header">
+    <h1>Event Horizon</h1>
+    <p>Your Event Newsletter</p>
+  </header>
+
+  <ul class="events">
+    @for (event of events; track event.title) {
+      <li class="event">
+        <article class="event-card">
+          <img
+            [src]="event.image.src"
+            [alt]="event.image.alt"
+            [attr.loading]="$first ? 'eager' : 'lazy'"
+          />
+
+          <div class="event-card__details">
+            <span class="tag">{{ event.tag }}</span>
+            <h2>{{ event.title }}</h2>
+            <p class="event-card__date">{{ event.date }}</p>
+            <p>{{ event.description }}</p>
+            <a class="btn" [href]="event.ticketUrl">Get Tickets</a>
+          </div>
+        </article>
+      </li>
+    }
+  </ul>
+</section>

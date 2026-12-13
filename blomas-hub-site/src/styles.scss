@@ -1,0 +1,159 @@
+/* ==========================================================================
+   Design tokens
+   ========================================================================== */
+:root {
+  --brand-red: #ee191b;
+  --brand-red-light: #ff5d5d;
+  --brand-cream: #fff3e0;
+  --brand-orange: #e85a2a;
+
+  // Height of everything above the page content (header + nav). Full-screen
+  // components subtract this from 100dvh. Measure it in dev tools and set it here.
+  --header-height: 0px;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: clamp(1rem, 3vw, 2rem) 0;
+  padding-inline: clamp(0.75rem, 3vw, 2rem);
+
+  h1 {
+    flex: 1; // takes the space between the logo and the edge, instead of a fixed 30rem margin
+    margin: 0;
+    color: #000;
+    text-align: center;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+  }
+}
+
+.logo {
+  width: clamp(3.5rem, 8vw, 5rem);
+  height: auto;
+}
+
+/* ==========================================================================
+   Navigation
+   ========================================================================== */
+nav {
+  display: flex;
+  flex-wrap: wrap; // links wrap instead of squashing on narrow screens
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  width: min(37.5rem, 90%);
+  margin: 0 auto;
+  padding-bottom: clamp(1rem, 3vw, 2rem);
+
+  a {
+    position: relative;
+    color: #000;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.3s ease;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 3px;
+      background: var(--brand-red);
+      transition: width 0.3s ease;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: var(--brand-red);
+
+      &::after {
+        width: 100%;
+      }
+    }
+  }
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+footer {
+  margin-top: 1rem;
+}
+
+.footer-content {
+  max-width: 75rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.footer-brand {
+  margin-bottom: 2rem;
+  text-align: center;
+
+  h3 {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+
+  p {
+    margin-top: 0.5rem;
+    color: #666;
+  }
+}
+
+.footer-bottom {
+  padding-top: 1.5rem;
+  border-top: 1px solid #ddd;
+  color: #777;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* ==========================================================================
+   Shared components (used by clothing, newsletter, ...)
+   ========================================================================== */
+.btn {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  background: var(--brand-red);
+  color: #fff;
+  text-decoration: none;
+  transition: background 0.3s;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--brand-red-light);
+  }
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.3rem 0.65rem;
+  border-radius: 20px;
+  background: var(--brand-cream);
+  color: var(--brand-orange);
+  font-size: 0.8rem;
+  font-weight: bold;
+}
